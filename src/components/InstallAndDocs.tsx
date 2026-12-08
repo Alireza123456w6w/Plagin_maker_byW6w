@@ -1,7 +1,14 @@
 import { useState } from 'react';
-import { Check, CheckSquare, Copy, Download, ExternalLink, Square, Terminal } from 'lucide-react';
+import { Check, CheckSquare, Copy, Download, ExternalLink, MessageSquare, Square, Terminal } from 'lucide-react';
 import { BilingualStrings } from '../data/i18n';
-import { DOWNLOAD_URL, GITHUB_REPO_URL, PLUGIN_VERSION } from '../logic/configEngine';
+import {
+  CONTACT_URL,
+  CREATOR_AVATAR_URL,
+  CREATOR_NAME,
+  DOWNLOAD_URL,
+  GITHUB_REPO_URL,
+  PLUGIN_VERSION,
+} from '../logic/configEngine';
 
 interface InstallAndDocsProps {
   copy: BilingualStrings['installSection'];
@@ -13,6 +20,8 @@ const GITHUB_README_EN = `# Yalda Hat for PocketMine-MP (v1.0.1)
 A festive **Yalda Hat** helmet for Shab-e Yalda: a 42-cube 3D hat worn on the head, five abilities, drifting watermelon slice particles, and a collectible **Token Yalda** item.
 
 - **Plugin version:** 1.0.1
+- **Creator:** ${CREATOR_NAME}
+- **Contact / Suggestions:** ${CONTACT_URL}
 - **Server software:** PocketMine-MP 5.22.0 (API 5.22.0)
 - **Game client:** Minecraft Bedrock 1.21.50 / 1.21.51
 - **Dependencies:** None (embedded resource pack; compatible with Customies & Silver Arsenal)
@@ -29,6 +38,8 @@ const GITHUB_README_FA = `# کلاه شب یلدا برای پاکت‌ماین 
 پلاگین **کلاه شب یلدا** برای PocketMine-MP: کلاه سه‌بعدی ۴۲ مکعبی روی سر، پنج قابلیت زنده مبارزه و بقا، ذرات معلق قاچ هندوانه و آیتم کلکسیونی **توکن یلدا**.
 
 - **نسخه پلاگین:** 1.0.1
+- **سازنده:** ${CREATOR_NAME}
+- **راه‌های ارتباطی و پیشنهادات:** ${CONTACT_URL}
 - **نرم‌افزار سرور:** PocketMine-MP 5.22.0 (API 5.22.0)
 - **نسخه بازی:** Minecraft Bedrock 1.21.50 / 1.21.51
 - **پیش‌نیاز:** ندارد (ریسورس‌پک داخلی؛ سازگار با Customies و Silver Arsenal)
@@ -46,6 +57,7 @@ export function InstallAndDocs({
 }: InstallAndDocsProps) {
   const [checkedSteps, setCheckedSteps] = useState<Record<number, boolean>>({});
   const [copiedReadme, setCopiedReadme] = useState<'en' | 'fa' | null>(null);
+  const [avatarFailed, setAvatarFailed] = useState(false);
 
   const toggleStep = (idx: number) => {
     setCheckedSteps((prev) => ({ ...prev, [idx]: !prev[idx] }));
@@ -196,6 +208,56 @@ export function InstallAndDocs({
                   className="inline-flex items-center gap-1.5 text-xs font-mono text-[#D4A24C] hover:underline"
                 >
                   <span>Alireza123456w6w/Plagin_maker_byW6w</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+              </div>
+            </div>
+
+            {/* Creator W6W & Contact Card */}
+            <div className="bg-[#13131C] border border-white/10 rounded-xl p-6 space-y-4">
+              <div className="flex items-center gap-4">
+                <div className="w-14 h-14 rounded-xl overflow-hidden border border-white/15 bg-[#1B1B26] shrink-0 flex items-center justify-center">
+                  {!avatarFailed ? (
+                    <img
+                      src={CREATOR_AVATAR_URL}
+                      alt={`${CREATOR_NAME} avatar`}
+                      referrerPolicy="no-referrer"
+                      onError={() => setAvatarFailed(true)}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <span className="font-display text-sm font-bold text-[#D4A24C]">
+                      {CREATOR_NAME}
+                    </span>
+                  )}
+                </div>
+                <div className="min-w-0">
+                  <div className="text-xs text-[#8E8EA6]">{copy.creatorTitle}</div>
+                  <h3 className="font-display text-lg font-bold text-white mt-0.5">
+                    {CREATOR_NAME}
+                  </h3>
+                  <p className="text-xs text-[#A8A8BC] mt-0.5">{copy.creatorRole}</p>
+                </div>
+              </div>
+
+              <div className="pt-3 border-t border-white/10 flex flex-wrap items-center gap-2">
+                <a
+                  href={CONTACT_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-[#D4A24C] hover:bg-[#E2B25C] text-[#111118] transition-colors whitespace-nowrap"
+                >
+                  <MessageSquare className="w-3.5 h-3.5" />
+                  <span>{copy.contactLabel}</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+                <a
+                  href={GITHUB_REPO_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-[#1F1F2E] hover:bg-[#2B2B3F] text-white border border-white/10 transition-colors whitespace-nowrap"
+                >
+                  <span>{copy.repoLabel}</span>
                   <ExternalLink className="w-3 h-3" />
                 </a>
               </div>

@@ -7,6 +7,7 @@ import { InstallAndDocs } from './components/InstallAndDocs';
 import { YaldaHat3DViewer } from './components/YaldaHat3DViewer';
 import { COPY, Language } from './data/i18n';
 import {
+  CONTACT_URL,
   DEFAULT_YALDA_CONFIG,
   DOWNLOAD_URL,
   GITHUB_REPO_URL,
@@ -241,7 +242,17 @@ export default function App() {
             <span aria-hidden="true">·</span>
             <span>{copy.footer.copyright}</span>
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-4">
+            <a
+              href={CONTACT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              dir="ltr"
+              className="hover:text-white transition-colors whitespace-nowrap"
+            >
+              {copy.footer.contactLink}
+            </a>
+            <span aria-hidden="true">·</span>
             <a
               href={GITHUB_REPO_URL}
               target="_blank"

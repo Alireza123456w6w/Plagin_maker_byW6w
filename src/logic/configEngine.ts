@@ -5,6 +5,10 @@ export const DOWNLOAD_URL =
   'https://drive.google.com/file/d/1PxFlRdARaMh0IBkjBY4YkMvnb-X7QBEM/view?usp=drivesdk' as const;
 export const GITHUB_REPO_URL =
   'https://github.com/Alireza123456w6w/Plagin_maker_byW6w' as const;
+export const CREATOR_NAME = 'W6W' as const;
+export const CONTACT_URL = 'https://offers-pishnahadat.vercel.app' as const;
+export const CREATOR_AVATAR_URL =
+  './assets/aistudio/InShot_20260506_210720149_bfe90d59.jpg' as const;
 
 export interface YaldaConfig {
   hat: {

@@ -153,10 +153,15 @@ export interface BilingualStrings {
     githubKitDesc: string;
     copyReadmeEn: string;
     copyReadmeFa: string;
+    creatorTitle: string;
+    creatorRole: string;
+    contactLabel: string;
+    repoLabel: string;
   };
   footer: {
     copyright: string;
     versionNote: string;
+    contactLink: string;
   };
 }
 
@@ -177,7 +182,7 @@ export const COPY: Record<Language, BilingualStrings> = {
         'Built for PocketMine-MP 5.22.0 with an embedded 42-cube resource pack, drifting watermelon slice particles, custom Token Yalda collectible, and full Customies / Silver Arsenal compatibility.',
       primaryCta: `Download YaldaHat.phar (${PLUGIN_VERSION})`,
       secondaryCta: 'Launch Interactive Test Lab',
-      githubNote: 'Self-contained resource pack · MIT Licensed · Ready for GitHub Pages',
+      githubNote: 'Created by W6W · Self-contained resource pack · MIT Licensed · Contact: offers-pishnahadat.vercel.app',
       specs: [
         { label: 'Plugin Version', value: PLUGIN_VERSION },
         { label: 'Server API', value: `PMMP ${PMMP_VERSION}` },
@@ -438,10 +443,15 @@ export const COPY: Record<Language, BilingualStrings> = {
       githubKitDesc: 'Copy ready-to-paste bilingual Markdown for your GitHub repository.',
       copyReadmeEn: 'Copy English README.md',
       copyReadmeFa: 'Copy Persian README_FA.md',
+      creatorTitle: 'Plugin Creator & Contact',
+      creatorRole: 'Built by W6W for PocketMine-MP 5.22.0',
+      contactLabel: 'Suggestions & Contact',
+      repoLabel: 'GitHub Repository',
     },
     footer: {
-      copyright: 'YaldaHat for PocketMine-MP · MIT License',
+      copyright: 'Created by W6W · YaldaHat for PocketMine-MP · MIT License',
       versionNote: `Release ${PLUGIN_VERSION} · API ${PMMP_VERSION}`,
+      contactLink: 'offers-pishnahadat.vercel.app',
     },
   },
 
@@ -461,7 +471,7 @@ export const COPY: Record<Language, BilingualStrings> = {
         'طراحی‌شده برای PocketMine-MP 5.22.0 همراه با ریسورس‌پک داخلی ۴۲ مکعبی، ذرات معلق قاچ هندوانه، آیتم کلکسیونی توکن یلدا و سازگاری کامل با Customies و Silver Arsenal.',
       primaryCta: `دانلود YaldaHat.phar (نسخه ${PLUGIN_VERSION})`,
       secondaryCta: 'ورود به آزمایشگاه تست زنده',
-      githubNote: 'ریسورس‌پک خودکار · لایسنس MIT · آماده انتشار در گیت‌هاب',
+      githubNote: 'ساخته‌شده توسط W6W · ریسورس‌پک خودکار · لایسنس MIT · ارتباط: offers-pishnahadat.vercel.app',
       specs: [
         { label: 'نسخه پلاگین', value: PLUGIN_VERSION },
         { label: 'نسخه سرور', value: `PMMP ${PMMP_VERSION}` },
@@ -722,10 +732,15 @@ export const COPY: Record<Language, BilingualStrings> = {
       githubKitDesc: 'متن استاندارد Markdown آماده قرار دادن در مخزن GitHub شما.',
       copyReadmeEn: 'کپی README انگلیسی',
       copyReadmeFa: 'کپی README فارسی',
+      creatorTitle: 'سازنده پلاگین و راه‌های ارتباطی',
+      creatorRole: 'ساخته‌شده توسط W6W برای PocketMine-MP 5.22.0',
+      contactLabel: 'پیشنهادات و ارتباط با سازنده',
+      repoLabel: 'مخزن گیت‌هاب',
     },
     footer: {
-      copyright: 'پلاگین YaldaHat برای PocketMine-MP · لایسنس MIT',
+      copyright: 'ساخته‌شده توسط W6W · پلاگین YaldaHat برای PocketMine-MP · لایسنس MIT',
       versionNote: `نسخه ${PLUGIN_VERSION} · API ${PMMP_VERSION}`,
+      contactLink: 'offers-pishnahadat.vercel.app',
     },
   },
 };
