@@ -1,0 +1,6 @@
+{
+  "name": "YaldaHat v1.0.1 — PocketMine-MP Plugin Hub & Test Lab",
+  "description": "Bilingual (English & Persian) showcase, interactive ability test lab, 3D voxel hat inspector, live config.yml builder, and installation guide for YaldaHat v1.0.1 on PocketMine-MP 5.22.0.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
