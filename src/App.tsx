@@ -9,6 +9,7 @@ import { COPY, Language } from './data/i18n';
 import {
   DEFAULT_YALDA_CONFIG,
   DOWNLOAD_URL,
+  GITHUB_REPO_URL,
   PLUGIN_VERSION,
   YaldaConfig,
 } from './logic/configEngine';
@@ -241,6 +242,15 @@ export default function App() {
             <span>{copy.footer.copyright}</span>
           </div>
           <div className="flex items-center gap-4">
+            <a
+              href={GITHUB_REPO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white transition-colors whitespace-nowrap"
+            >
+              GitHub
+            </a>
+            <span aria-hidden="true">·</span>
             <span className="font-mono tabular-nums">{copy.footer.versionNote}</span>
             <span aria-hidden="true">·</span>
             <button

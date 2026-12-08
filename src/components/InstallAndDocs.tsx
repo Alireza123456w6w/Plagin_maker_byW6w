@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Check, CheckSquare, Copy, Download, ExternalLink, Square, Terminal } from 'lucide-react';
 import { BilingualStrings } from '../data/i18n';
-import { DOWNLOAD_URL, PLUGIN_VERSION } from '../logic/configEngine';
+import { DOWNLOAD_URL, GITHUB_REPO_URL, PLUGIN_VERSION } from '../logic/configEngine';
 
 interface InstallAndDocsProps {
   copy: BilingualStrings['installSection'];
@@ -185,6 +185,19 @@ export function InstallAndDocs({
                   )}
                   <span>{copy.copyReadmeFa}</span>
                 </button>
+              </div>
+
+              <div className="pt-2 border-t border-white/10">
+                <a
+                  href={GITHUB_REPO_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  dir="ltr"
+                  className="inline-flex items-center gap-1.5 text-xs font-mono text-[#D4A24C] hover:underline"
+                >
+                  <span>Alireza123456w6w/Plagin_maker_byW6w</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
               </div>
             </div>
           </div>

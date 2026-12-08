@@ -3,6 +3,8 @@ export const PMMP_VERSION = '5.22.0' as const;
 export const BEDROCK_VERSIONS = '1.21.50 / 1.21.51' as const;
 export const DOWNLOAD_URL =
   'https://drive.google.com/file/d/1PxFlRdARaMh0IBkjBY4YkMvnb-X7QBEM/view?usp=drivesdk' as const;
+export const GITHUB_REPO_URL =
+  'https://github.com/Alireza123456w6w/Plagin_maker_byW6w' as const;
 
 export interface YaldaConfig {
   hat: {
